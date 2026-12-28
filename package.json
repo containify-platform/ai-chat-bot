@@ -1,0 +1,29 @@
+{
+  "name": "ai-chat-bot",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/main.ts",
+    "dev": "node --watch --env-file=.env src/main.ts",
+    "check": "tsc",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "discord.js": "^14.29.0",
+    "grammy": "^1.48.1",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@types/node": "^24.19.5",
+    "@types/pg": "^8.23.1",
+    "@types/ws": "^8.18.2",
+    "typescript": "^7.1.2",
+    "ws": "^8.23.4"
+  }
+}
