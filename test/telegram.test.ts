@@ -99,8 +99,15 @@ test("answers messages and commands, and survives a lost connection", async (t) 
 	say("back?");
 	await until(() => sent.at(-1)!.text !== "" && llm.requests.at(-1)!.body.messages.at(-1).content === "back?");
 
+	// A deploy: the other replica takes over the polling, then goes away.
+	const info = t.mock.method(console, "log", () => {});
 	conflict = true;
-	await until(() => fatal.length > 0);
-	assert.match(fatal[0]!.message, /another program is running this bot/);
+	await until(() => info.mock.callCount() > 0);
+	assert.match(info.mock.calls[0]!.arguments[0], /another copy of this bot is running/);
+	conflict = false;
+	say("still there?");
+	await until(() => llm.requests.at(-1)!.body.messages.at(-1).content === "still there?");
+	assert.deepEqual(fatal, []);
+	await network.stop();
 	await network.idle();
 });

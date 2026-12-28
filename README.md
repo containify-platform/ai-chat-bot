@@ -70,7 +70,7 @@ To make it yours, fork this repository and point the Bot app's source at your fo
 
 ## Notes
 
-- Run one replica. Two connections with one token would answer everything twice on Discord, and Telegram refuses the second.
+- Run one replica. Two would both answer on Discord, and Telegram gives messages to only one at a time. A deploy runs the old and the new one side by side for a moment: on Telegram the bot waits for the other to stop, on Discord a message sent right then can get two answers.
 - On `SIGTERM` the bot stops taking messages, finishes the answers it's writing and exits, within 20 seconds.
 - A refused token logs one line saying what to do, and exits with code 1.
 
